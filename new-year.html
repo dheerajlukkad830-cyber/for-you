@@ -14,8 +14,9 @@ main{min-height:100vh;display:flex;align-items:center;justify-content:center;pad
 h1{font-size:clamp(48px,12vw,94px);line-height:.98;margin:22px 0 8px;color:#f5d49a;text-shadow:0 0 35px #d99a4b66}
 .year{font:clamp(20px,5vw,32px) Arial,sans-serif;letter-spacing:.35em;color:#fff0d1}
 .rule{width:90px;height:1px;background:#d9ae70;margin:30px auto}
-.message{font-size:clamp(17px,3.8vw,22px);line-height:1.8;color:#f3e5d2;max-width:510px;margin:0 auto;min-height:8.5em}
-.signature{margin:30px auto 0;color:#e9bd7a;font-style:italic;font-size:19px;opacity:0;transform:translateY(8px);animation:signIn .8s ease 9s forwards}
+.message{font-size:clamp(16px,3.8vw,22px);line-height:1.75;color:#f3e5d2;width:100%;max-width:510px;margin:0 auto;min-height:8.5em;overflow-wrap:anywhere;word-break:normal}
+.signature{margin:24px auto 0;color:#e9bd7a;font-style:italic;font-size:19px;opacity:0;transform:translateY(8px)}
+.signature.show{animation:signIn .8s ease forwards}
 .back{display:inline-block;margin-top:34px;color:#1b1110;background:linear-gradient(135deg,#f2d49b,#c58b4d);text-decoration:none;padding:13px 24px;border-radius:999px;font:600 13px Arial,sans-serif;letter-spacing:.06em;box-shadow:0 8px 24px #d49b4b33}
 .spark{position:fixed;top:-20px;color:#f5d49a;opacity:0;animation:fall linear infinite;pointer-events:none}
 @keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:0}10%{opacity:.85}90%{opacity:.75}100%{transform:translateY(110vh) rotate(330deg);opacity:0}}
@@ -44,7 +45,7 @@ const message="As a new year begins, I hope it brings you beautiful surprises, p
 const output=document.getElementById("typedMessage");
 const words=message.split(" ");
 let index=0;
-function typeWord(){if(index<words.length){output.textContent+=(index===0?"":" ")+words[index++];setTimeout(typeWord,190)}}
+function typeWord(){if(index<words.length){output.textContent+=(index===0?"":" ")+words[index++];setTimeout(typeWord,190)}else{document.querySelector(".signature").classList.add("show")}}
 setTimeout(typeWord,1200);
 </script>
 </body>
