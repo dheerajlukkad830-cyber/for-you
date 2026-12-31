@@ -280,12 +280,12 @@ function draw(t){
 
 let start=null;
 function loop(now){
-  if(start===null) start=now;
-  draw((now-start)/1000);
+  // Keep the envelope closed until the visitor taps it.
+  draw(start===null ? 0 : (now-start)/1000);
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
-cv.addEventListener("click",()=>{ start=null; });
+cv.addEventListener("click",()=>{ start=performance.now(); });
 
 /* Background music: attempt autoplay, then start on the first user interaction if blocked. */
 const music = document.getElementById("bgMusic");
