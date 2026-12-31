@@ -278,14 +278,26 @@ function draw(t){
   if(k>0){ ctx.font="21px "+MONO; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillStyle=rgb(150,142,136,k); ctx.fillText(TITLE,358,112); }
 }
 
-let start=null;
-function loop(now){
-  // Keep the envelope closed until the visitor taps it.
-  draw(start===null ? 0 : (now-start)/1000);
-  requestAnimationFrame(loop);
+let start=null, animationFrame=null;
+function play(now){
+  if(start===null) start=now;
+  const t=(now-start)/1000;
+  draw(t);
+  if(t<15){
+    animationFrame=requestAnimationFrame(play);
+  }else{
+    start=null;
+    animationFrame=null;
+  }
 }
-requestAnimationFrame(loop);
-cv.addEventListener("click",()=>{ start=performance.now(); });
+// Draw only the sealed, closed envelope on page load.
+// The animation timeline does not run until the canvas is tapped.
+draw(0);
+cv.addEventListener("click",()=>{
+  if(animationFrame!==null) cancelAnimationFrame(animationFrame);
+  start=null;
+  animationFrame=requestAnimationFrame(play);
+});
 
 /* Background music: attempt autoplay, then start on the first user interaction if blocked. */
 const music = document.getElementById("bgMusic");
