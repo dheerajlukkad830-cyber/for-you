@@ -7,10 +7,10 @@
 <style>
   html,body{margin:0;height:100%;background:#000;overflow:hidden}
   canvas{display:block;width:100vw;height:100vh;height:100dvh;cursor:pointer;touch-action:manipulation}
-</style>
+  .newyear-link{position:fixed;z-index:10;top:max(14px,env(safe-area-inset-top));right:14px;padding:11px 15px;border:1px solid rgba(238,196,130,.65);border-radius:999px;background:rgba(24,16,15,.82);color:#f4d6a2;text-decoration:none;font:12px ui-monospace,monospace;letter-spacing:.02em;backdrop-filter:blur(8px);box-shadow:0 4px 22px #0008}\n  .newyear-link:focus-visible{outline:2px solid #f4d6a2;outline-offset:3px}\n</style>
 </head>
 <body>
-<canvas id="c" aria-label="A love letter that opens and turns into a rose. Tap to replay."></canvas>
+<canvas id="c" aria-label="A love letter that opens and turns into a rose. Tap to replay."></canvas>\n<a class="newyear-link" href="./new-year.html">✨ New Year Wish</a>
 <script>
 "use strict";
 // ---- change your text here ----
