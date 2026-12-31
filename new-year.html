@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy New Year 2027 ✨</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif}
 body{min-height:100vh;color:#fff5df;background:radial-gradient(ellipse at 50% 0%,#56301f 0,#190e12 48%,#08090d 100%);overflow-x:hidden}
 main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;position:relative;isolation:isolate}
 .glow{position:fixed;width:320px;height:320px;border-radius:50%;filter:blur(80px);opacity:.22;z-index:-1;background:#d99a4b;top:10%;left:50%;transform:translateX(-50%)}
@@ -14,26 +13,15 @@ main{min-height:100vh;display:flex;align-items:center;justify-content:center;pad
 .eyebrow{letter-spacing:.32em;text-transform:uppercase;color:#e9bd7a;font:11px Arial,sans-serif}
 h1{font-size:clamp(48px,12vw,94px);line-height:.98;margin:22px 0 8px;color:#f5d49a;text-shadow:0 0 35px #d99a4b66}
 .year{font:clamp(20px,5vw,32px) Arial,sans-serif;letter-spacing:.35em;color:#fff0d1}
-.rule{width:90px;height:1px;background:#d9ae70;margin:30px auto 22px}
-.intro{font-size:15px;line-height:1.7;color:#e8d2b8;margin:0 auto 25px}
-.letter-scene{width:min(100%,440px);height:265px;margin:0 auto 8px;position:relative;perspective:1000px}
-.envelope{position:absolute;left:50%;bottom:13px;transform:translateX(-50%);width:min(100%,390px);height:190px;background:linear-gradient(145deg,#9a633c,#573323);border:1px solid #d9ae70;border-radius:5px 5px 12px 12px;box-shadow:0 18px 35px #0008;z-index:2}
-.envelope:before,.envelope:after{content:"";position:absolute;inset:0;pointer-events:none}
-.envelope:before{background:linear-gradient(35deg,transparent 49.5%,#c28a56 50%,transparent 50.6%),linear-gradient(-35deg,transparent 49.5%,#b77a4c 50%,transparent 50.6%);border-radius:inherit}
-.flap{position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(145deg,#d2a16b,#865333);clip-path:polygon(0 0,100% 0,50% 66%);transform-origin:top;transform:rotateX(0deg);z-index:5;animation:openFlap 1.15s cubic-bezier(.2,.7,.2,1) 1.6s forwards;backface-visibility:visible}
-.paper{position:absolute;left:5%;bottom:9px;width:90%;height:218px;padding:23px 20px 18px;background:linear-gradient(145deg,#fff2d9,#e8d2ae);color:#493326;border:1px solid #d6b98e;box-shadow:0 8px 20px #0005;z-index:1;transform:translateY(0);animation:risePaper 1.35s cubic-bezier(.2,.75,.2,1) 2.1s forwards;display:flex;flex-direction:column;justify-content:center}
-.paper-kicker{font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9a6942;margin-bottom:13px}
-.typed{font-size:clamp(13px,3.2vw,16px);line-height:1.7;min-height:112px;margin:0;color:#493326}
-.signature{margin-top:10px;color:#8b4c35;font-style:italic;font-size:17px;opacity:0;animation:showSign .7s ease 6.5s forwards}
-.back{display:inline-block;margin-top:22px;color:#1b1110;background:linear-gradient(135deg,#f2d49b,#c58b4d);text-decoration:none;padding:13px 24px;border-radius:999px;font:600 13px Arial,sans-serif;letter-spacing:.06em;box-shadow:0 8px 24px #d49b4b33}
+.rule{width:90px;height:1px;background:#d9ae70;margin:30px auto}
+.message{font-size:clamp(17px,3.8vw,22px);line-height:1.8;color:#f3e5d2;max-width:510px;margin:0 auto;min-height:8.5em}
+.signature{margin:30px auto 0;color:#e9bd7a;font-style:italic;font-size:19px;opacity:0;transform:translateY(8px);animation:signIn .8s ease 9s forwards}
+.back{display:inline-block;margin-top:34px;color:#1b1110;background:linear-gradient(135deg,#f2d49b,#c58b4d);text-decoration:none;padding:13px 24px;border-radius:999px;font:600 13px Arial,sans-serif;letter-spacing:.06em;box-shadow:0 8px 24px #d49b4b33}
 .spark{position:fixed;top:-20px;color:#f5d49a;opacity:0;animation:fall linear infinite;pointer-events:none}
 @keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:0}10%{opacity:.85}90%{opacity:.75}100%{transform:translateY(110vh) rotate(330deg);opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes openFlap{to{transform:rotateX(180deg);z-index:0}}
-@keyframes risePaper{to{transform:translateY(-102px)}}
-@keyframes showSign{to{opacity:1}}
-@media(max-width:420px){.letter-scene{height:250px}.paper{height:205px;padding:18px 14px}.envelope{height:175px}.typed{min-height:108px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.paper{transform:translateY(-102px)}.flap{transform:rotateX(180deg)}.signature{opacity:1}}
+@keyframes signIn{to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.signature{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -44,17 +32,8 @@ h1{font-size:clamp(48px,12vw,94px);line-height:.98;margin:22px 0 8px;color:#f5d4
 <h1>Happy<br>New Year</h1>
 <div class="year">2027 ✨</div>
 <div class="rule"></div>
-<p class="intro">There’s a little note waiting for you…</p>
-<div class="letter-scene" aria-label="An animated New Year letter opening">
-  <div class="envelope">
-    <div class="paper">
-      <div class="paper-kicker">A note for the new year</div>
-      <p class="typed" id="typedMessage" aria-live="polite"></p>
-      <div class="signature" id="signature">From Lucien ♡</div>
-    </div>
-    <div class="flap"></div>
-  </div>
-</div>
+<p class="message" id="typedMessage" aria-live="polite"></p>
+<p class="signature">From Lucien ♡</p>
 <a class="back" href="./">BACK TO YOUR SURPRISE</a>
 </section>
 </main>
@@ -65,13 +44,8 @@ const message="As a new year begins, I hope it brings you beautiful surprises, p
 const output=document.getElementById("typedMessage");
 const words=message.split(" ");
 let index=0;
-function typeWord(){
-  if(index<words.length){
-    output.textContent+=(index===0?"":" ")+words[index++];
-    setTimeout(typeWord,190);
-  }
-}
-setTimeout(typeWord,3500);
+function typeWord(){if(index<words.length){output.textContent+=(index===0?"":" ")+words[index++];setTimeout(typeWord,190)}}
+setTimeout(typeWord,1200);
 </script>
 </body>
 </html>
