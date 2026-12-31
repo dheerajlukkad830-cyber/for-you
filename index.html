@@ -10,6 +10,7 @@
   .newyear-link{position:fixed;z-index:10;top:max(14px,env(safe-area-inset-top));right:14px;padding:11px 15px;border:1px solid rgba(238,196,130,.65);border-radius:999px;background:rgba(24,16,15,.82);color:#f4d6a2;text-decoration:none;font:12px ui-monospace,monospace;letter-spacing:.02em;backdrop-filter:blur(8px);box-shadow:0 4px 22px #0008}\n  .newyear-link:focus-visible{outline:2px solid #f4d6a2;outline-offset:3px}\n</style>
 </head>
 <body>
+<audio id="bgMusic" src="./assets/i_wanna_be_yours.mp3" preload="auto" loop></audio>
 <canvas id="c" aria-label="A love letter that opens and turns into a rose. Tap to replay."></canvas>\n<a class="newyear-link" href="./new-year.html">✨ New Year Wish</a>
 <script>
 "use strict";
@@ -285,6 +286,16 @@ function loop(now){
 }
 requestAnimationFrame(loop);
 cv.addEventListener("click",()=>{ start=null; });
+
+/* Background music: attempt autoplay, then start on the first user interaction if blocked. */
+const music = document.getElementById("bgMusic");
+music.volume = 0.65;
+function startMusic(){
+  if (music.paused) music.play().catch(()=>{});
+}
+window.addEventListener("load", startMusic);
+document.addEventListener("pointerdown", startMusic, {once:true});
+document.addEventListener("keydown", startMusic, {once:true});
 </script>
 </body>
 </html>
